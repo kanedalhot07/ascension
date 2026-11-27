@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121316">
+  <meta name="description" content="Ascension — transformez vos habitudes en une aventure RPG. XP, niveaux, vitalité, séries et récompenses, sans compte et sans serveur.">
+  <title>Ascension — Tracker d’habitudes gamifié</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rituals.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       Bibliothèque d'icônes (SVG local, aucune police d'icônes externe)
+       ===================================================================== -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.7 5.6 6.6 5.6 9.4a5.6 5.6 0 1 1-11.2 0c0-2.8 2.4-5.7 5.6-9.4z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5V21M8 7h8"/></symbol>
+      <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="1.6"/><path d="M13.5 8.5 10 12l3.2 2.4L14 20M13.5 8.5l4 2.2 2.2 3.3M10 12l-4.5 1.2"/></symbol>
+      <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20c-4.4 0-8-2.6-8-5.6 2.8 0 5 1.3 6.4 3.2M12 20c4.4 0 8-2.6 8-5.6-2.8 0-5 1.3-6.4 3.2M12 19.5c-2.6-2.2-4.2-4.8-4.2-7.6 2 0 3.6 1 4.2 2.6.6-1.6 2.2-2.6 4.2-2.6 0 2.8-1.6 5.4-4.2 7.6z"/></symbol>
+      <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 8.5v7M17.5 8.5v7M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7 3.5 12 8 17M16 7l4.5 5L16 17M13.5 4l-3 16"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.8A8.5 8.5 0 0 1 9.2 3.5a8.5 8.5 0 1 0 11.3 11.3z"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19.5 7.7a2.1 2.1 0 0 0-3-3L5.2 16 4 20zM14.8 6.2l3 3"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9.5 12 4 20 4c0 8.5-5.5 15-15 15zM5 19c2.8-5.4 6.6-8.7 11-11"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.2c3.8 3.6 5.8 6.6 5.8 9.6a5.8 5.8 0 1 1-11.6 0c0-1.9.9-3.7 2.6-5.5.1 1.9.8 3 2 3.2 1.4-2.1.9-4.4 1.2-7.3z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.5 15.6 4.5 10.6a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5-7.5 9.6-7.5 9.6z"/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.5 8.5h11v5.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM15.5 9.5h2a2.5 2.5 0 0 1 0 5h-2M7 3.5v2M10.5 3.5v2M14 3.5v2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 12h-15zM9 8.5V6a3 3 0 0 1 6 0v2.5"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2.5 6.5h19V10h-19zM12 6.5V20M12 6.5C9 6.5 7 5.5 7 4a2 2 0 0 1 4-.5c.3 1.2.7 3 1 3zM12 6.5c3 0 5-1 5-2.5a2 2 0 0 0-4-.5c-.3 1.2-.7 3-1 3z"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4.5a4 4 0 0 1-8 0zM8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11M12 12.5V17M8.5 21h7M10 17h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.8-2.9 8-7 9.8-4.1-1.8-7-5-7-9.8V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.5 19.5h19L14 6l-3.2 5.4-2.1-3.2z"/><circle cx="18" cy="5" r="2.2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7M2.5 20h19"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M8 10.5l4 4 4-4M4.5 20.5h15"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5v-11M8 13.5l4-4 4 4M4.5 3.5h15"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4.5 6.5h15v14h-15zM8 3.5v5M16 3.5v5M4.5 11h15"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3M5.5 11h13v10h-13zM12 15v2.5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3.5v5h-5"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Ascension">
+        <span class="brand__mark"><svg class="icon"><use href="#i-mountain"/></svg></span>
+        <span class="brand__name">Ascension<span>.</span></span>
+      </div>
+      <p class="topbar__date" id="topbar-date"></p>
+      <nav class="topbar__nav" aria-label="Actions principales">
+        <button class="nav-btn" type="button" data-open="stats">
+          <svg class="icon"><use href="#i-stats"/></svg><span data-i18n="nav_stats">Statistiques</span>
+        </button>
+        <button class="nav-btn" type="button" data-open="shop">
+          <svg class="icon"><use href="#i-bag"/></svg><span data-i18n="nav_shop">Récompenses</span>
+        </button>
+        <button class="nav-btn" type="button" data-open="data">
+          <svg class="icon"><use href="#i-settings"/></svg><span data-i18n="nav_data">Données</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+          <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
+        </div>
+        <button class="icon-btn" type="button" id="sound-toggle" aria-label="Couper le son" title="Son">
+          <svg class="icon"><use href="#i-volume"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero panel" id="hero" aria-label="Votre héros"></section>
+
+      <div class="layout">
+        <section class="panel rituals" aria-labelledby="rituals-title">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow" id="today-label"></p>
+              <h2 id="rituals-title" data-i18n="rituals_title">Rituels du jour</h2>
+            </div>
+            <div class="day-score" id="day-score"></div>
+          </header>
+          <div class="day-meter" id="day-meter"></div>
+          <div class="habit-list" id="habit-list"></div>
+          <button class="add-habit" type="button" data-action="new-habit">
+            <svg class="icon"><use href="#i-plus"/></svg>
+            <span data-i18n="new_ritual_btn">Nouveau rituel</span>
+            <small data-i18n="new_ritual_sub">Choisissez un nom, une difficulté et vos jours.</small>
+          </button>
+          <div class="rest" id="rest-list"></div>
+        </section>
+
+        <aside class="rail" aria-label="Progression">
+          <section class="panel panel--tight">
+            <header class="mini-head">
+              <div>
+                <p class="eyebrow" data-i18n="this_week">Cette semaine</p>
+                <h3 data-i18n="daily_momentum">Élan quotidien</h3>
+              </div>
+              <span class="mini-head__value" id="week-total">0 XP</span>
+            </header>
+            <div class="week-chart" id="week-chart"></div>
+          </section>
+
+          <section class="panel panel--tight">
+            <header class="mini-head">
+              <div>
+                <p class="eyebrow" data-i18n="past_12_weeks">12 dernières semaines</p>
+                <h3 data-i18n="consistency">Constance</h3>
+              </div>
+              <span class="mini-head__value" id="heatmap-rate">—</span>
+            </header>
+            <div class="heatmap" id="heatmap"></div>
+            <div class="heatmap__legend" aria-hidden="true">
+              <span data-i18n="legend_less">Moins</span>
+              <i class="hm hm--0"></i><i class="hm hm--1"></i><i class="hm hm--2"></i><i class="hm hm--3"></i><i class="hm hm--4"></i>
+              <span data-i18n="legend_more">Plus</span>
+            </div>
+          </section>
+
+          <section class="panel panel--tight">
+            <header class="mini-head">
+              <div>
+                <p class="eyebrow" data-i18n="seals_eyebrow">Sceaux</p>
+                <h3 data-i18n="feats_title">Faits d’armes</h3>
+              </div>
+              <button class="text-btn" type="button" data-open="seals" id="seals-count">0 / 12</button>
+            </header>
+            <div class="seals" id="seals"></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p data-i18n="footer_text">Ascension · Projet M233 — vos données restent dans ce navigateur.</p>
+        <div class="footer__links">
+          <button class="text-btn" type="button" data-open="rules" data-i18n="footer_rules">Règles du jeu</button>
+          <button class="text-btn" type="button" data-open="data" data-i18n="footer_backup">Sauvegarde</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Onboarding (première visite)
+       ===================================================================== -->
+  <div class="onboarding" id="onboarding" hidden>
+    <div class="onboarding__glow" aria-hidden="true"></div>
+    <div class="onboarding__inner">
+      <section class="onboarding__pitch">
+        <div class="onboarding__lang"><div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+            <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
+          </div></div>
+        <p class="eyebrow" data-i18n="pitch_eyebrow">Projet M233 · Développement web</p>
+        <h1 data-i18n="pitch_title">Faites de chaque jour une <em>ascension.</em></h1>
+        <p class="onboarding__lead" data-i18n="pitch_lead">
+          Un tracker d’habitudes qui se joue comme un RPG : chaque rituel accompli
+          rapporte de l’expérience, nourrit votre héros et fait grandir votre série.
+        </p>
+        <ul class="onboarding__points">
+          <li><span class="point-icon"><svg class="icon"><use href="#i-flame"/></svg></span><div><strong data-i18n="point_1_title">XP & niveaux</strong><small data-i18n="point_1_desc">Une courbe de progression qui récompense la régularité, pas la précipitation.</small></div></li>
+          <li><span class="point-icon"><svg class="icon"><use href="#i-heart"/></svg></span><div><strong data-i18n="point_2_title">Vitalité</strong><small data-i18n="point_2_desc">Les rituels manqués coûtent des PV. Les réussites vous soignent.</small></div></li>
+          <li><span class="point-icon"><svg class="icon"><use href="#i-bag"/></svg></span><div><strong data-i18n="point_3_title">Récompenses réelles</strong><small data-i18n="point_3_desc">Échangez votre or contre de vrais plaisirs que vous définissez vous-même.</small></div></li>
+        </ul>
+        <p class="onboarding__privacy"><svg class="icon"><use href="#i-lock"/></svg> <span data-i18n="privacy_text">Sans compte, sans serveur. Tout reste dans votre navigateur.</span></p>
+      </section>
+
+      <form class="onboarding__card" id="onboarding-form" novalidate>
+        <p class="eyebrow" data-i18n="create_hero_eyebrow">Créer votre héros</p>
+        <h2 data-i18n="name_question">Quel est votre prénom ?</h2>
+        <label class="sr-only" for="onboarding-name" data-i18n="your_name_label">Votre prénom</label>
+        <input class="input" id="onboarding-name" name="name" maxlength="40" value="Ismail" autocomplete="given-name" required>
+        <p class="field-label"><span data-i18n="select_habits_label">Choisissez vos premiers rituels</span> <span id="preset-count">3 sélectionnés</span></p>
+        <div class="preset-grid" id="preset-grid"></div>
+        <p class="form-error" id="onboarding-error" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">
+          <span data-i18n="start_ascension">Commencer l’ascension</span> <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--block" type="button" data-action="start-demo">
+          <span data-i18n="start_demo">Explorer avec une démo de 9 semaines</span>
+        </button>
+        <p class="fineprint" data-i18n="onboarding_fineprint">Vous pourrez ajouter, modifier ou archiver vos rituels à tout moment.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale générique
+       ===================================================================== -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <header class="modal__head">
+        <div>
+          <p class="eyebrow" id="modal-eyebrow"></p>
+          <h2 id="modal-title">Titre</h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modal" aria-label="Fermer">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="modal__body" id="modal-body"></div>
+      <footer class="modal__foot" id="modal-foot"></footer>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Passage de niveau
+       ===================================================================== -->
+  <div class="levelup" id="levelup" hidden>
+    <div class="levelup__glow" aria-hidden="true"></div>
+    <div class="levelup__particles" id="levelup-particles" aria-hidden="true"></div>
+    <div class="levelup__card" role="dialog" aria-modal="true" aria-labelledby="levelup-level">
+      <p class="eyebrow" data-i18n="modal_levelup_eyebrow">Palier franchi</p>
+      <div class="medallion medallion--lg" id="levelup-medallion"></div>
+      <h2 id="levelup-level">Niveau 7</h2>
+      <p class="levelup__title" id="levelup-title">Adepte</p>
+      <p class="levelup__copy" id="levelup-copy">Votre discipline porte ses fruits.</p>
+      <button class="btn btn--primary" type="button" data-action="close-levelup" data-i18n="modal_levelup_btn">Continuer</button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-more.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

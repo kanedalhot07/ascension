@@ -1,0 +1,559 @@
+/* ==========================================================================
+   overlays.css — onboarding, passage de niveau, notifications et effets.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Onboarding
+   -------------------------------------------------------------------------- */
+
+.onboarding {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.onboarding[hidden] {
+  display: none;
+}
+
+.onboarding__glow {
+  display: none;
+}
+
+.onboarding__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+.onboarding__pitch .eyebrow {
+  margin-bottom: 16px;
+}
+
+.onboarding__pitch h1 {
+  max-width: 12ch;
+  margin: 0 0 18px;
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.01;
+  letter-spacing: -0.035em;
+}
+
+.onboarding__pitch h1 em {
+  color: var(--ember);
+  font-style: normal;
+}
+
+.onboarding__lead {
+  max-width: 52ch;
+  margin-bottom: 25px;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--dim);
+}
+
+.onboarding__points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.onboarding__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.point-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ember);
+  flex: none;
+}
+
+.point-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.onboarding__points strong {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.onboarding__points small {
+  display: block;
+  max-width: 48ch;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.onboarding__privacy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--mute);
+}
+
+.onboarding__privacy .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.onboarding__card {
+  align-self: center;
+  padding: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 38%),
+    var(--panel);
+  box-shadow: 0 46px 110px -46px #000;
+}
+
+.onboarding__card .eyebrow {
+  margin-bottom: 7px;
+}
+
+.onboarding__card h2 {
+  margin: 0 0 14px;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.onboarding__card .input {
+  margin-bottom: 3px;
+}
+
+.onboarding__card .field-label {
+  margin-top: 16px;
+}
+
+.onboarding__card .preset-grid {
+  margin-bottom: 12px;
+}
+
+.onboarding__card .btn {
+  margin-top: 9px;
+}
+
+.onboarding__card .form-error {
+  margin: 6px 0 0;
+}
+
+/* Presets ---------------------------------------------------------------- */
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.preset {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--dim);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+
+.preset:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.preset.is-selected {
+  border-color: rgba(232, 117, 59, 0.6);
+  background: var(--ember-soft);
+}
+
+.preset__icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ember);
+  flex: none;
+}
+
+.preset__icon .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.preset__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.preset__text strong {
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset__text small {
+  font-size: 8.5px;
+  color: var(--mute);
+}
+
+.preset__check {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  color: var(--ember);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.preset__check .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+}
+
+.preset.is-selected .preset__check {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Passage de niveau
+   -------------------------------------------------------------------------- */
+
+.levelup {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 6, 4, 0.86);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.levelup[hidden] {
+  display: none;
+}
+
+.levelup.is-open {
+  opacity: 1;
+}
+
+.levelup__glow {
+  display: none;
+}
+
+.levelup__card {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  padding: 32px 28px 28px;
+  text-align: center;
+  transform: translateY(8px);
+  transition: transform 0.25s var(--ease);
+}
+
+.levelup.is-open .levelup__card {
+  transform: none;
+}
+
+.levelup__card .medallion {
+  margin: 12px auto 16px;
+}
+
+.levelup__card h2 {
+  margin: 0 0 4px;
+  font-size: clamp(38px, 6vw, 54px);
+  line-height: 1.05;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+
+.levelup__title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--dim);
+}
+
+.levelup__copy {
+  max-width: 34ch;
+  margin: 0 auto 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.levelup__particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.levelup__particles span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color);
+  opacity: 0;
+  animation: particle 1.5s ease-out var(--delay) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Toasts
+   -------------------------------------------------------------------------- */
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  background: #1d1712;
+  box-shadow: 0 18px 45px -20px #000;
+  pointer-events: auto;
+  animation: toastIn 0.32s var(--ease);
+}
+
+.toast.is-leaving {
+  animation: toastOut 0.26s forwards;
+}
+
+.toast__icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--gold);
+  flex: none;
+}
+
+.toast__icon .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.toast__content strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.toast__content span {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+.toast--success {
+  border-left-color: var(--jade);
+}
+
+.toast--success .toast__icon {
+  color: var(--jade);
+}
+
+.toast--error {
+  border-left-color: var(--blood);
+}
+
+.toast--error .toast__icon {
+  color: #e6a09a;
+}
+
+.toast--achievement {
+  border-left-color: var(--gold);
+  background:
+    linear-gradient(120deg, rgba(224, 176, 92, 0.08), transparent 65%),
+    #1d1712;
+}
+
+.toast--achievement .toast__icon {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Effets flottants
+   -------------------------------------------------------------------------- */
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xp-float {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  text-shadow: 0 2px 14px #000, 0 0 24px rgba(224, 176, 92, 0.3);
+  white-space: nowrap;
+  animation: floatUp 1.05s var(--ease) forwards;
+}
+
+.xp-float--lost {
+  color: #e6a09a;
+  text-shadow: 0 2px 14px #000;
+}
+
+.fx-pulse {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulseOut 0.65s ease-out forwards;
+}
+
+.fx-pulse--lost {
+  border-color: var(--blood);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive overlays
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 940px) {
+  .onboarding__inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 660px;
+    padding: 34px 22px 44px;
+  }
+
+  .onboarding__pitch h1 {
+    max-width: 14ch;
+    font-size: clamp(38px, 8vw, 52px);
+  }
+
+  .onboarding__lead {
+    margin-bottom: 18px;
+  }
+
+  .onboarding__points {
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .onboarding__inner {
+    padding: 26px 15px 34px;
+  }
+
+  .onboarding__pitch h1 {
+    font-size: 37px;
+  }
+
+  .onboarding__lead {
+    font-size: 13.5px;
+  }
+
+  .onboarding__points small {
+    font-size: 10.5px;
+  }
+
+  .onboarding__card {
+    padding: 21px;
+    border-radius: 17px;
+  }
+
+  .onboarding__card h2 {
+    font-size: 22px;
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preset__text strong {
+    font-size: 11px;
+  }
+
+  .toasts {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .levelup__card {
+    padding: 24px 16px;
+  }
+
+  .levelup__card .medallion {
+    width: 132px;
+    height: 132px;
+  }
+}
